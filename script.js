@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function animateCounter(element) {
         if (!element || element.dataset.animated) return;
         
-        const target = parseInt(element.textContent.replace(/[^0-9]/g, ''));
+        const target = parseInt(element.textContent.replace(/\D/g, ''));
         const duration = 2000;
         const start = performance.now();
         element.dataset.animated = 'true';
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const current = Math.floor(target * easeOutQuart);
             
             const originalText = element.textContent;
-            const suffix = originalText.replace(/[0-9]/g, '');
+            const suffix = originalText.replace(/\d/g, '');
             element.textContent = current + suffix;
             
             if (progress < 1) {
@@ -251,21 +251,31 @@ document.addEventListener('DOMContentLoaded', function() {
         notification.textContent = message;
         
         // Add notification styles
+        let bgColor;
+        if (type === 'success') {
+        bgColor = '#10b981';
+        } else if (type === 'error') {
+        bgColor = '#ef4444';
+        } else {
+        bgColor = '#3b82f6';
+        }
+
         notification.style.cssText = `
-            position: fixed;
-            top: 90px;
-            right: 20px;
-            background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
-            color: white;
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            z-index: 1001;
-            transform: translateX(400px);
-            transition: transform 0.3s ease;
-            max-width: 300px;
-            font-weight: 500;
-        `;
+        position: fixed;
+        top: 90px;
+        right: 20px;
+        background: ${bgColor};
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 1001;
+        transform: translateX(400px);
+        transition: transform 0.3s ease;
+        max-width: 300px;
+        font-weight: 500;
+    `;
+
         
         document.body.appendChild(notification);
         
