@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const targetWidth = bar.getAttribute('data-width');
             const skillSection = document.querySelector('#skills');
             const skillSectionTop = skillSection.offsetTop;
-            const skillSectionHeight = skillSection.offsetHeight;
+    
             
             // Check if skills section is in viewport
             if (window.scrollY + window.innerHeight >= skillSectionTop + 200) {
